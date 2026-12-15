@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-mitate-pwa-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMitatePwa",
+  "ontologySha256": "bfcff96448c738d13948c656e12785a465a23554f880badf60515af6464e8a5d",
+  "ontologyMetadataSha256": "e2b51349e64c647cae226f141360cc250fdb7e62d3b7700cd12e4f2d2a1a4559",
+  "sdkTreeSha256": "202ac7887b66c31010431353d81193d2e8260e4a74fddff7cd707f2341063089",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c58c679267cd6a28bf78ca099d2ccccf8063df9926c9ec89d59b70837f53da8e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c2b15a6a50153ae6384ee5c30d69a3aa7eb85ab60f2af80908cddf51426a316f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2374930f617a28486a594f245f873e15219aa02779a1f0ce736e500107859d42"
+    },
+    {
+      "path": "sdk/ontology/actions/activateDisclaimerVersion.ts",
+      "sha256": "48c4d8bd2aa2577aa87d1aca9bdc1a73407dd7f5935691ad9d624f30558417c4"
+    },
+    {
+      "path": "sdk/ontology/actions/flagEmergencyKeyword.ts",
+      "sha256": "00d821568b759bd0a79f2c8dbcca301b81930ffdf5a9a30801cbba1b72f4cd53"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateAdvisorySession.ts",
+      "sha256": "6967eea078a3b9d69bf2f6080d30e3c839c4d283574369b2fcae01f45e57cc0f"
+    },
+    {
+      "path": "sdk/ontology/actions/recordPhaseGateAttestation.ts",
+      "sha256": "d424d72b0f0a30788c6e753690c54a610de8a70efe94a3c31cdb98bea2f341f8"
+    },
+    {
+      "path": "sdk/ontology/actions/updateCongestionConditionSeverity.ts",
+      "sha256": "6cd08ef8382942618fdc151c6d2a67dd37c140148b16796e72afda270c0a9278"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "04bb0633c6f3dcdc28607d811ba9d83c94dda26776dd996a336328fc12e5b93f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "95066dbc708a5331c74d4ef029458cde88c88eb2c52a66f30fccb216205053fe"
+    },
+    {
+      "path": "sdk/ontology/objects/CongestionCondition.ts",
+      "sha256": "f8fd33854b1eea872ef3edc1cf64811711a031b037bb149ddc1767dd01beecda"
+    },
+    {
+      "path": "sdk/ontology/objects/DisclaimerArtifact.ts",
+      "sha256": "32f27a68514c216e5d3a3ebb2e6cfcc65f5443d12a089340bd384ed782bd05e2"
+    },
+    {
+      "path": "sdk/ontology/objects/EmergencyBypassRule.ts",
+      "sha256": "2bd1a45968a76c973693dea6a5f6f79f0d365866ab75cb035985295888119f59"
+    },
+    {
+      "path": "sdk/ontology/objects/MitateAdvisorySession.ts",
+      "sha256": "0d983e0168ddd56b9cf3ceb81b55672d5750a2c515f683305aca6e4728a55665"
+    },
+    {
+      "path": "sdk/ontology/objects/PhaseGateAttestation.ts",
+      "sha256": "1b40e0ac512778ebd12c7b4a0099cca95c7b0421d2996b69d03d01bc7520f3b0"
+    },
+    {
+      "path": "sdk/ontology/objects/PricingTier.ts",
+      "sha256": "9c03c344b9cfc241a409afa86bf9228930320b9fbcae2dc9c525a167b0b699cb"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

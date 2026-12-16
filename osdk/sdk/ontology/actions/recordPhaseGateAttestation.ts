@@ -14,20 +14,26 @@ export namespace recordPhaseGateAttestation {
     attestedAt: {
       displayName: 'AttestedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    attestorLevel: {
+      displayName: 'AttestorLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    currentAttestationCount: {
-      displayName: 'CurrentAttestationCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,8 +53,8 @@ export namespace recordPhaseGateAttestation {
       nullable: false;
       type: 'string';
     };
-    gateKey: {
-      displayName: 'GateKey';
+    gateName: {
+      displayName: 'GateName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +65,29 @@ export namespace recordPhaseGateAttestation {
       nullable: false;
       type: 'string';
     };
-    isSatisfied: {
-      displayName: 'IsSatisfied';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    requiredMultisigCount: {
-      displayName: 'RequiredMultisigCount';
+    multisigCount: {
+      displayName: 'MultisigCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,16 @@ export namespace recordPhaseGateAttestation {
   };
 
   /**
-   * Logs a multisig attestation against a specific R1 phase gate requirement.
+   * Record a Council-level multisig attestation for a deployment phase gate.
    */
   export interface Params {
-    readonly attestedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly attestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly attestorLevel: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly currentAttestationCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +121,17 @@ export namespace recordPhaseGateAttestation {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateKey: ActionParam.PrimitiveType<'string'>;
+    readonly gateName: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSatisfied?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly requiredMultisigCount: ActionParam.PrimitiveType<'integer'>;
+    readonly multisigCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace recordPhaseGateAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs a multisig attestation against a specific R1 phase gate requirement.
+     * Record a Council-level multisig attestation for a deployment phase gate.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordPhaseGateAttestation.Params,
@@ -132,29 +156,32 @@ export namespace recordPhaseGateAttestation {
 }
 
 /**
- * Logs a multisig attestation against a specific R1 phase gate requirement.
+ * Record a Council-level multisig attestation for a deployment phase gate.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} attestedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [attestedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} attestorLevel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [currentAttestationCount]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gateKey
+ * @param {ActionParam.PrimitiveType<"string">} gateName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSatisfied]
- * @param {ActionParam.PrimitiveType<"integer">} requiredMultisigCount
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"integer">} multisigCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordPhaseGateAttestation extends ActionDefinition<recordPhaseGateAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordPhaseGateAttestation';
-    description: 'Logs a multisig attestation against a specific R1 phase gate requirement.';
+    description: 'Record a Council-level multisig attestation for a deployment phase gate.';
     displayName: 'Record Phase Gate Attestation';
     modifiedEntities: {
       PhaseGateAttestation: {

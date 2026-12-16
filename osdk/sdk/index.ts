@@ -1,5 +1,6 @@
 export {
   activateDisclaimerVersion,
+  deactivatePricingTier,
   flagEmergencyKeyword,
   initiateAdvisorySession,
   recordPhaseGateAttestation,
@@ -14,7 +15,9 @@ export {
   CongestionCondition,
   DisclaimerArtifact,
   EmergencyBypassRule,
+  RepositoryAnchor,
   MitateAdvisorySession,
+  SekaiShushuDomain,
   PhaseGateAttestation,
   PricingTier,
 } from './ontology/objects.js';

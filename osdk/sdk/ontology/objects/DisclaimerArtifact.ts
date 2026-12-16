@@ -18,37 +18,40 @@ import type {
 
 export namespace DisclaimerArtifact {
   export type PropertyKeys =
-    | 'artifactType'
-    | 'contentHash'
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastModifiedAt'
-    | 'mdCoSignCount'
+    | 'mdCoSignRequired'
+    | 'ontologyVerificationState'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'versionLabel';
 
   export interface Links {
-    readonly phaseGates: $SingleLinkAccessor<PhaseGateAttestation>;
-    readonly sessions: $SingleLinkAccessor<MitateAdvisorySession>;
+    readonly advisorySessions: $SingleLinkAccessor<MitateAdvisorySession>;
+    readonly phaseGateAttestations: $SingleLinkAccessor<PhaseGateAttestation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ContentHash'
+     *   display name: 'ContentDigest'
      */
-    readonly contentHash: $PropType['string'] | undefined;
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +91,27 @@ export namespace DisclaimerArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'MdCoSignRequired'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly mdCoSignRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MdCoSignCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mdCoSignCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublishedAt'
+     */
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +124,12 @@ export namespace DisclaimerArtifact {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VersionLabel'
+     */
+    readonly versionLabel: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +160,7 @@ export interface DisclaimerArtifact extends $ObjectTypeDefinition {
     strictProps: DisclaimerArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DisclaimerArtifact';
-    description: 'A versioned disclaimer document or text block used in the mitate PWA advisory flow.';
+    description: 'Versioned medical disclaimer artifact governing patient-facing advisory content.';
     displayName: 'Disclaimer Artifact';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface DisclaimerArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phaseGates: $ObjectMetadata.Link<PhaseGateAttestation, false>;
-      sessions: $ObjectMetadata.Link<MitateAdvisorySession, false>;
+      advisorySessions: $ObjectMetadata.Link<MitateAdvisorySession, false>;
+      phaseGateAttestations: $ObjectMetadata.Link<PhaseGateAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +185,15 @@ export interface DisclaimerArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactType'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ContentHash'
+       *   display name: 'ContentDigest'
        */
-      contentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +233,27 @@ export interface DisclaimerArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'MdCoSignRequired'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mdCoSignRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MdCoSignCount'
+       *   display name: 'OntologyVerificationState'
        */
-      mdCoSignCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublishedAt'
+       */
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,6 +266,12 @@ export interface DisclaimerArtifact extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VersionLabel'
+       */
+      versionLabel: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.DisclaimerArtifact';
     status: 'ACTIVE';

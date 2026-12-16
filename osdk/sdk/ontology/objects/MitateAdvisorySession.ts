@@ -1,9 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CongestionCondition } from './CongestionCondition.js';
 import type { DisclaimerArtifact } from './DisclaimerArtifact.js';
+import type { CongestionCondition } from './CongestionCondition.js';
 import type { PricingTier } from './PricingTier.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,22 +22,28 @@ import type {
 export namespace MitateAdvisorySession {
   export type PropertyKeys =
     | 'advisoryTier'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEmergencyFlagged'
-    | 'sessionTimestamp'
-    | 'symptomDurationDays'
-    | 'triageResult'
+    | 'isEmergencyEscalated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionStatus'
+    | 'startedAt'
+    | 'triageConditionCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly congestionConditions: CongestionCondition.ObjectSet;
     readonly disclaimerArtifacts: DisclaimerArtifact.ObjectSet;
-    readonly pricingTiers: PricingTier.ObjectSet;
-    readonly triageConditions: CongestionCondition.ObjectSet;
+    readonly pricingTiers: $SingleLinkAccessor<PricingTier>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -45,6 +53,18 @@ export namespace MitateAdvisorySession {
      *   display name: 'AdvisoryTier'
      */
     readonly advisoryTier: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,27 +98,39 @@ export namespace MitateAdvisorySession {
     /**
      *   property status: active
      *
-     *   display name: 'IsEmergencyFlagged'
+     *   display name: 'IsEmergencyEscalated'
      */
-    readonly isEmergencyFlagged: $PropType['boolean'] | undefined;
+    readonly isEmergencyEscalated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sessionTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SymptomDurationDays'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly symptomDurationDays: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriageResult'
+     *   display name: 'SessionStatus'
      */
-    readonly triageResult: $PropType['string'] | undefined;
+    readonly sessionStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TriageConditionCode'
+     */
+    readonly triageConditionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +173,7 @@ export interface MitateAdvisorySession extends $ObjectTypeDefinition {
     strictProps: MitateAdvisorySession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MitateAdvisorySession';
-    description: 'A single patient-facing triage session through the mitate PWA for chronic nasal congestion.';
+    description: 'A patient-facing triage advisory session for chronic nasal congestion 5-condition routing.';
     displayName: 'Advisory Session';
     icon: {
       type: 'blueprint';
@@ -150,15 +182,17 @@ export interface MitateAdvisorySession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      congestionConditions: $ObjectMetadata.Link<CongestionCondition, true>;
       disclaimerArtifacts: $ObjectMetadata.Link<DisclaimerArtifact, true>;
-      pricingTiers: $ObjectMetadata.Link<PricingTier, true>;
-      triageConditions: $ObjectMetadata.Link<CongestionCondition, true>;
+      pricingTiers: $ObjectMetadata.Link<PricingTier, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,6 +204,18 @@ export interface MitateAdvisorySession extends $ObjectTypeDefinition {
        *   display name: 'AdvisoryTier'
        */
       advisoryTier: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +249,39 @@ export interface MitateAdvisorySession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEmergencyFlagged'
+       *   display name: 'IsEmergencyEscalated'
        */
-      isEmergencyFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEmergencyEscalated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      sessionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SymptomDurationDays'
+       *   display name: 'RepositoryAnchorId'
        */
-      symptomDurationDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriageResult'
+       *   display name: 'SessionStatus'
        */
-      triageResult: $PropertyDef<'string', 'nullable', 'single'>;
+      sessionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TriageConditionCode'
+       */
+      triageConditionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateDisclaimerVersion {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactType: {
-      displayName: 'ArtifactType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    contentHash: {
-      displayName: 'ContentHash';
+    contentDigest: {
+      displayName: 'ContentDigest';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -56,20 +56,32 @@ export namespace activateDisclaimerVersion {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastModifiedAt: {
-      displayName: 'LastModifiedAt';
+    mdCoSignRequired: {
+      displayName: 'MdCoSignRequired';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publishedAt: {
+      displayName: 'PublishedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    mdCoSignCount: {
-      displayName: 'MdCoSignCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,15 +95,21 @@ export namespace activateDisclaimerVersion {
       nullable: false;
       type: 'string';
     };
+    versionLabel: {
+      displayName: 'VersionLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Marks a disclaimer artifact as the currently active version for advisory display.
+   * Activate a specific disclaimer artifact version, requiring MD co-sign if mandated.
    */
   export interface Params {
-    readonly artifactType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly contentHash: ActionParam.PrimitiveType<'string'>;
+    readonly contentDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,21 +121,27 @@ export namespace activateDisclaimerVersion {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly mdCoSignRequired: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly mdCoSignCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly versionLabel: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a disclaimer artifact as the currently active version for advisory display.
+     * Activate a specific disclaimer artifact version, requiring MD co-sign if mandated.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateDisclaimerVersion.Params,
@@ -132,29 +156,32 @@ export namespace activateDisclaimerVersion {
 }
 
 /**
- * Marks a disclaimer artifact as the currently active version for advisory display.
+ * Activate a specific disclaimer artifact version, requiring MD co-sign if mandated.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactType
- * @param {ActionParam.PrimitiveType<"string">} contentHash
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [contentDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
- * @param {ActionParam.PrimitiveType<"integer">} mdCoSignCount
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"boolean">} mdCoSignRequired
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} versionLabel
  */
 export interface activateDisclaimerVersion extends ActionDefinition<activateDisclaimerVersion.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateDisclaimerVersion';
-    description: 'Marks a disclaimer artifact as the currently active version for advisory display.';
+    description: 'Activate a specific disclaimer artifact version, requiring MD co-sign if mandated.';
     displayName: 'Activate Disclaimer Version';
     modifiedEntities: {
       DisclaimerArtifact: {

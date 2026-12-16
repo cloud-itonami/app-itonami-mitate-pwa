@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-mitate-pwa
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.mitatepwaselfcareadvisory.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-mitate-pwa")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5621)
+    (:md/sha256 "1656f963d45650aab79d8ef892b4f4658d0a8b159acd1d42d37043ead27e3f3d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/business-model.md")
+    (:md/role :doc)
+    (:md/bytes 10235)
+    (:md/sha256 "4951e9ddf4adbaadcf708024475e9f2d4210da7ab91ad258360582c6d49495ed"))
+
+)

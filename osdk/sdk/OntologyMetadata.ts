@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/mitate-self-care-advisory-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/mitate-pwa-self-care-advisory-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-mitate-pwa-v1';
 /**

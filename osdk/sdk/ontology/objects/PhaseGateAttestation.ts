@@ -18,20 +18,23 @@ import type {
 export namespace PhaseGateAttestation {
   export type PropertyKeys =
     | 'attestedAt'
+    | 'attestorLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentAttestationCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'gateKey'
+    | 'gateName'
     | 'governanceStatus'
-    | 'isSatisfied'
-    | 'requiredMultisigCount'
+    | 'isApproved'
+    | 'multisigCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly gatedDisclaimerArtifacts: DisclaimerArtifact.ObjectSet;
+    readonly disclaimerArtifacts: DisclaimerArtifact.ObjectSet;
   }
 
   export interface Props {
@@ -44,15 +47,21 @@ export namespace PhaseGateAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'AttestorLevel'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly attestorLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CurrentAttestationCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly currentAttestationCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +83,9 @@ export namespace PhaseGateAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'GateKey'
+     *   display name: 'GateName'
      */
-    readonly gateKey: $PropType['string'] | undefined;
+    readonly gateName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,27 @@ export namespace PhaseGateAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsSatisfied'
+     *   display name: 'IsApproved'
      */
-    readonly isSatisfied: $PropType['boolean'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiredMultisigCount'
+     *   display name: 'MultisigCount'
      */
-    readonly requiredMultisigCount: $PropType['integer'] | undefined;
+    readonly multisigCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface PhaseGateAttestation extends $ObjectTypeDefinition {
     strictProps: PhaseGateAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PhaseGateAttestation';
-    description: 'A formal attestation required to unlock the R1 deployment phase gate for the mitate PWA.';
+    description: 'Council-level multisig attestation required to unlock a deployment phase gate.';
     displayName: 'Phase Gate Attestation';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface PhaseGateAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gatedDisclaimerArtifacts: $ObjectMetadata.Link<DisclaimerArtifact, true>;
+      disclaimerArtifacts: $ObjectMetadata.Link<DisclaimerArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +188,21 @@ export interface PhaseGateAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'AttestorLevel'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attestorLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CurrentAttestationCount'
+       *   display name: 'CanonicalTargetId'
        */
-      currentAttestationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +224,9 @@ export interface PhaseGateAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateKey'
+       *   display name: 'GateName'
        */
-      gateKey: $PropertyDef<'string', 'nullable', 'single'>;
+      gateName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +236,27 @@ export interface PhaseGateAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSatisfied'
+       *   display name: 'IsApproved'
        */
-      isSatisfied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiredMultisigCount'
+       *   display name: 'MultisigCount'
        */
-      requiredMultisigCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      multisigCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

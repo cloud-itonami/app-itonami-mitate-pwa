@@ -14,8 +14,20 @@ export namespace initiateAdvisorySession {
     advisoryTier: {
       displayName: 'AdvisoryTier';
       multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,26 +59,38 @@ export namespace initiateAdvisorySession {
       nullable: false;
       type: 'string';
     };
-    isEmergencyFlagged: {
-      displayName: 'IsEmergencyFlagged';
+    isEmergencyEscalated: {
+      displayName: 'IsEmergencyEscalated';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    sessionTimestamp: {
-      displayName: 'SessionTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionStatus: {
+      displayName: 'SessionStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
-    symptomDurationDays: {
-      displayName: 'SymptomDurationDays';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    triageResult: {
-      displayName: 'TriageResult';
+    triageConditionCode: {
+      displayName: 'TriageConditionCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +110,14 @@ export namespace initiateAdvisorySession {
   };
 
   /**
-   * Creates a new advisory session record when a patient begins the nasal congestion triage flow.
+   * Create and start a new patient-facing triage advisory session.
    */
   export interface Params {
-    readonly advisoryTier?: ActionParam.PrimitiveType<'string'> | null;
+    readonly advisoryTier: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +129,17 @@ export namespace initiateAdvisorySession {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEmergencyFlagged?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isEmergencyEscalated?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sessionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly symptomDurationDays: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly triageResult: ActionParam.PrimitiveType<'string'>;
+    readonly sessionStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly triageConditionCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace initiateAdvisorySession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new advisory session record when a patient begins the nasal congestion triage flow.
+     * Create and start a new patient-facing triage advisory session.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiateAdvisorySession.Params,
@@ -132,29 +164,33 @@ export namespace initiateAdvisorySession {
 }
 
 /**
- * Creates a new advisory session record when a patient begins the nasal congestion triage flow.
+ * Create and start a new patient-facing triage advisory session.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [advisoryTier]
+ * @param {ActionParam.PrimitiveType<"string">} advisoryTier
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEmergencyFlagged]
- * @param {ActionParam.PrimitiveType<"timestamp">} sessionTimestamp
- * @param {ActionParam.PrimitiveType<"integer">} symptomDurationDays
- * @param {ActionParam.PrimitiveType<"string">} triageResult
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEmergencyEscalated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sessionStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
+ * @param {ActionParam.PrimitiveType<"string">} triageConditionCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface initiateAdvisorySession extends ActionDefinition<initiateAdvisorySession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiateAdvisorySession';
-    description: 'Creates a new advisory session record when a patient begins the nasal congestion triage flow.';
+    description: 'Create and start a new patient-facing triage advisory session.';
     displayName: 'Initiate Advisory Session';
     modifiedEntities: {
       MitateAdvisorySession: {

@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-disclaimer-version": {
       "apiName": "activate-disclaimer-version",
-      "description": "Marks a disclaimer artifact as the currently active version for advisory display.",
+      "description": "Activate a specific disclaimer artifact version, requiring MD co-sign if mandated.",
       "displayName": "Activate Disclaimer Version",
       "operations": [
         {
@@ -11,22 +11,22 @@
         }
       ],
       "parameters": {
-        "artifactType": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactType",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "contentHash": {
+        "contentDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentHash",
-          "required": true,
+          "displayName": "ContentDigest",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -124,25 +124,43 @@
           },
           "description": "",
           "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "mdCoSignRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "MdCoSignRequired",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lastModifiedAt": {
+        "publishedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastModifiedAt",
+          "displayName": "PublishedAt",
           "required": false,
           "typeClasses": []
         },
-        "mdCoSignCount": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MdCoSignCount",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -162,28 +180,37 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "versionLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VersionLabel",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.activate-disclaimer-version",
       "status": "ACTIVE"
     },
-    "flag-emergency-keyword": {
-      "apiName": "flag-emergency-keyword",
-      "description": "Marks a session as emergency-flagged when emergency keywords are detected, triggering mandatory bypass.",
-      "displayName": "Flag Emergency Keyword",
+    "deactivate-pricing-tier": {
+      "apiName": "deactivate-pricing-tier",
+      "description": "Deactivate a pricing tier to prevent new advisory sessions from being created under it.",
+      "displayName": "Deactivate Pricing Tier",
       "operations": [
         {
-          "objectTypeApiName": "MitateAdvisorySession",
+          "objectTypeApiName": "PricingTier",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "advisoryTier": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdvisoryTier",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -194,6 +221,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "effectiveFrom": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EffectiveFrom",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -276,39 +312,251 @@
             }
           }
         },
-        "isEmergencyFlagged": {
+        "isFreeTier": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEmergencyFlagged",
-          "required": false,
-          "typeClasses": []
-        },
-        "sessionTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SessionTimestamp",
+          "displayName": "IsFreeTier",
           "required": true,
           "typeClasses": []
         },
-        "symptomDurationDays": {
+        "maxSessionsPerDay": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "SymptomDurationDays",
+          "displayName": "MaxSessionsPerDay",
+          "required": false,
+          "typeClasses": []
+        },
+        "monthlyPriceYen": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MonthlyPriceYen",
           "required": true,
           "typeClasses": []
         },
-        "triageResult": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TriageResult",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tierName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TierName",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.deactivate-pricing-tier",
+      "status": "ACTIVE"
+    },
+    "flag-emergency-keyword": {
+      "apiName": "flag-emergency-keyword",
+      "description": "Flag an emergency keyword pattern for immediate bypass activation review.",
+      "displayName": "Flag Emergency Keyword",
+      "operations": [
+        {
+          "objectTypeApiName": "EmergencyBypassRule",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "bypassEnabled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "BypassEnabled",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "falseNegativeTestCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FalseNegativeTestCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "keywordPattern": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "KeywordPattern",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastAttestedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastAttestedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "specialistRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "SpecialistRequired",
           "required": true,
           "typeClasses": []
         },
@@ -336,7 +584,7 @@
     },
     "initiate-advisory-session": {
       "apiName": "initiate-advisory-session",
-      "description": "Creates a new advisory session record when a patient begins the nasal congestion triage flow.",
+      "description": "Create and start a new patient-facing triage advisory session.",
       "displayName": "Initiate Advisory Session",
       "operations": [
         {
@@ -351,6 +599,24 @@
           },
           "description": "",
           "displayName": "AdvisoryTier",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
           "required": false,
           "typeClasses": []
         },
@@ -443,39 +709,57 @@
             }
           }
         },
-        "isEmergencyFlagged": {
+        "isEmergencyEscalated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEmergencyFlagged",
+          "displayName": "IsEmergencyEscalated",
           "required": false,
           "typeClasses": []
         },
-        "sessionTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SessionTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "symptomDurationDays": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "SymptomDurationDays",
-          "required": true,
-          "typeClasses": []
-        },
-        "triageResult": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TriageResult",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "triageConditionCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TriageConditionCode",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +787,7 @@
     },
     "record-phase-gate-attestation": {
       "apiName": "record-phase-gate-attestation",
-      "description": "Logs a multisig attestation against a specific R1 phase gate requirement.",
+      "description": "Record a Council-level multisig attestation for a deployment phase gate.",
       "displayName": "Record Phase Gate Attestation",
       "operations": [
         {
@@ -518,7 +802,25 @@
           },
           "description": "",
           "displayName": "AttestedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "attestorLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AttestorLevel",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -528,15 +830,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "currentAttestationCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "CurrentAttestationCount",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -584,12 +877,12 @@
             }
           }
         },
-        "gateKey": {
+        "gateName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GateKey",
+          "displayName": "GateName",
           "required": true,
           "typeClasses": []
         },
@@ -628,22 +921,40 @@
             }
           }
         },
-        "isSatisfied": {
+        "isApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSatisfied",
+          "displayName": "IsApproved",
           "required": false,
           "typeClasses": []
         },
-        "requiredMultisigCount": {
+        "multisigCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "RequiredMultisigCount",
+          "displayName": "MultisigCount",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +981,7 @@
     },
     "update-congestion-condition-severity": {
       "apiName": "update-congestion-condition-severity",
-      "description": "Updates the severity band classification for a nasal congestion condition entry.",
+      "description": "Update the severity level of a chronic nasal congestion triage condition.",
       "displayName": "Update Congestion Condition Severity",
       "operations": [
         {
@@ -679,6 +990,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "conditionCode": {
           "dataType": {
             "type": "string"
@@ -786,21 +1106,48 @@
             }
           }
         },
-        "isSelfCareEligible": {
+        "isEmergencyFlagged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSelfCareEligible",
+          "displayName": "IsEmergencyFlagged",
           "required": false,
           "typeClasses": []
         },
-        "severityRange": {
+        "lastUpdatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastUpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SeverityRange",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SeverityLevel",
           "required": true,
           "typeClasses": []
         },
@@ -829,117 +1176,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-mitate-pwa under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CongestionCondition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,19 +1287,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessions",
+          "apiName": "advisorySessions",
           "cardinality": "ONE",
-          "displayName": "sessions",
+          "displayName": "advisorySessions",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MitateAdvisorySession.session-triage-condition.CongestionCondition",
+          "linkTypeRid": "ri.MitateAdvisorySession.session-congestion-condition.CongestionCondition",
           "objectTypeApiName": "MitateAdvisorySession",
           "status": "ACTIVE"
         },
         {
-          "apiName": "bypassRules",
+          "apiName": "emergencyBypassRules",
           "cardinality": "MANY",
-          "displayName": "bypassRules",
-          "linkTypeRid": "ri.CongestionCondition.condition-emergency-rule.EmergencyBypassRule",
+          "displayName": "emergencyBypassRules",
+          "linkTypeRid": "ri.CongestionCondition.congestion-condition-emergency-rule.EmergencyBypassRule",
           "objectTypeApiName": "EmergencyBypassRule",
           "status": "ACTIVE"
         }
@@ -969,7 +1308,7 @@
         "aliases": [],
         "apiName": "CongestionCondition",
         "datasources": [],
-        "description": "One of the five chronic nasal congestion conditions in the mitate triage taxonomy.",
+        "description": "One of the five chronic nasal congestion triage conditions tracked by the advisory system.",
         "displayName": "Congestion Condition",
         "icon": {
           "color": "#2D72D2",
@@ -979,6 +1318,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CongestionCondition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "conditionCode": {
             "dataType": {
               "type": "string"
@@ -1063,24 +1414,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSelfCareEligible": {
+          "isEmergencyFlagged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSelfCareEligible",
-            "rid": "ri.CongestionCondition.isSelfCareEligible",
+            "displayName": "IsEmergencyFlagged",
+            "rid": "ri.CongestionCondition.isEmergencyFlagged",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severityRange": {
+          "lastUpdatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastUpdatedAt",
+            "rid": "ri.CongestionCondition.lastUpdatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeverityRange",
-            "rid": "ri.CongestionCondition.severityRange",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CongestionCondition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CongestionCondition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SeverityLevel",
+            "rid": "ri.CongestionCondition.severityLevel",
             "status": {
               "type": "active"
             },
@@ -1121,7 +1508,7 @@
     "DisclaimerArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1130,20 +1517,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessions",
+          "apiName": "advisorySessions",
           "cardinality": "ONE",
-          "displayName": "sessions",
+          "displayName": "advisorySessions",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MitateAdvisorySession.session-disclaimer-shown.DisclaimerArtifact",
+          "linkTypeRid": "ri.MitateAdvisorySession.session-disclaimer.DisclaimerArtifact",
           "objectTypeApiName": "MitateAdvisorySession",
           "status": "ACTIVE"
         },
         {
-          "apiName": "phaseGates",
+          "apiName": "phaseGateAttestations",
           "cardinality": "ONE",
-          "displayName": "phaseGates",
+          "displayName": "phaseGateAttestations",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PhaseGateAttestation.phase-gate-disclaimer.DisclaimerArtifact",
+          "linkTypeRid": "ri.PhaseGateAttestation.phase-gate-attestation-disclaimer.DisclaimerArtifact",
           "objectTypeApiName": "PhaseGateAttestation",
           "status": "ACTIVE"
         }
@@ -1152,7 +1539,7 @@
         "aliases": [],
         "apiName": "DisclaimerArtifact",
         "datasources": [],
-        "description": "A versioned disclaimer document or text block used in the mitate PWA advisory flow.",
+        "description": "Versioned medical disclaimer artifact governing patient-facing advisory content.",
         "displayName": "Disclaimer Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1162,24 +1549,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactType": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactType",
-            "rid": "ri.DisclaimerArtifact.artifactType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DisclaimerArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contentHash": {
+          "contentDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentHash",
-            "rid": "ri.DisclaimerArtifact.contentHash",
+            "displayName": "ContentDigest",
+            "rid": "ri.DisclaimerArtifact.contentDigest",
             "status": {
               "type": "active"
             },
@@ -1258,24 +1645,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
+          "mdCoSignRequired": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.DisclaimerArtifact.lastModifiedAt",
+            "displayName": "MdCoSignRequired",
+            "rid": "ri.DisclaimerArtifact.mdCoSignRequired",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mdCoSignCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "MdCoSignCount",
-            "rid": "ri.DisclaimerArtifact.mdCoSignCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DisclaimerArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublishedAt",
+            "rid": "ri.DisclaimerArtifact.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DisclaimerArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1305,6 +1716,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "versionLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VersionLabel",
+            "rid": "ri.DisclaimerArtifact.versionLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.DisclaimerArtifact",
@@ -1316,7 +1739,7 @@
     "EmergencyBypassRule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1325,11 +1748,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "conditions",
+          "apiName": "congestionConditions",
           "cardinality": "ONE",
-          "displayName": "conditions",
+          "displayName": "congestionConditions",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CongestionCondition.condition-emergency-rule.EmergencyBypassRule",
+          "linkTypeRid": "ri.CongestionCondition.congestion-condition-emergency-rule.EmergencyBypassRule",
           "objectTypeApiName": "CongestionCondition",
           "status": "ACTIVE"
         }
@@ -1338,7 +1761,7 @@
         "aliases": [],
         "apiName": "EmergencyBypassRule",
         "datasources": [],
-        "description": "A rule governing emergency keyword detection and mandatory bypass behavior in the advisory flow.",
+        "description": "Rule governing emergency keyword detection and bypass activation for patient safety.",
         "displayName": "Emergency Bypass Rule",
         "icon": {
           "color": "#2D72D2",
@@ -1348,12 +1771,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "bypassAction": {
+          "bypassEnabled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "BypassEnabled",
+            "rid": "ri.EmergencyBypassRule.bypassEnabled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BypassAction",
-            "rid": "ri.EmergencyBypassRule.bypassAction",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EmergencyBypassRule.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1408,24 +1843,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "falseNegativeTestCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.EmergencyBypassRule.governanceStatus",
+            "displayName": "FalseNegativeTestCount",
+            "rid": "ri.EmergencyBypassRule.falseNegativeTestCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isImmutable": {
+          "governanceStatus": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsImmutable",
-            "rid": "ri.EmergencyBypassRule.isImmutable",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.EmergencyBypassRule.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -1444,12 +1879,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "specialistAttestationCount": {
+          "lastAttestedAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "SpecialistAttestationCount",
-            "rid": "ri.EmergencyBypassRule.specialistAttestationCount",
+            "displayName": "LastAttestedAt",
+            "rid": "ri.EmergencyBypassRule.lastAttestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EmergencyBypassRule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EmergencyBypassRule.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "specialistRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "SpecialistRequired",
+            "rid": "ri.EmergencyBypassRule.specialistRequired",
             "status": {
               "type": "active"
             },
@@ -1490,7 +1961,7 @@
     "MitateAdvisorySession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1499,27 +1970,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "triageConditions",
-          "cardinality": "MANY",
-          "displayName": "triageConditions",
-          "linkTypeRid": "ri.MitateAdvisorySession.session-triage-condition.CongestionCondition",
-          "objectTypeApiName": "CongestionCondition",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "disclaimerArtifacts",
           "cardinality": "MANY",
           "displayName": "disclaimerArtifacts",
-          "linkTypeRid": "ri.MitateAdvisorySession.session-disclaimer-shown.DisclaimerArtifact",
+          "linkTypeRid": "ri.MitateAdvisorySession.session-disclaimer.DisclaimerArtifact",
           "objectTypeApiName": "DisclaimerArtifact",
           "status": "ACTIVE"
         },
         {
-          "apiName": "pricingTiers",
+          "apiName": "congestionConditions",
           "cardinality": "MANY",
+          "displayName": "congestionConditions",
+          "linkTypeRid": "ri.MitateAdvisorySession.session-congestion-condition.CongestionCondition",
+          "objectTypeApiName": "CongestionCondition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "pricingTiers",
+          "cardinality": "ONE",
           "displayName": "pricingTiers",
-          "linkTypeRid": "ri.MitateAdvisorySession.session-pricing-tier.PricingTier",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PricingTier.pricing-tier-session.MitateAdvisorySession",
           "objectTypeApiName": "PricingTier",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mitate-pwa-self-care-advisory-to-repository-anchor.MitateAdvisorySession",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mitate-pwa-self-care-advisory-to-canonical-parent.MitateAdvisorySession",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1527,7 +2017,7 @@
         "aliases": [],
         "apiName": "MitateAdvisorySession",
         "datasources": [],
-        "description": "A single patient-facing triage session through the mitate PWA for chronic nasal congestion.",
+        "description": "A patient-facing triage advisory session for chronic nasal congestion 5-condition routing.",
         "displayName": "Advisory Session",
         "icon": {
           "color": "#2D72D2",
@@ -1543,6 +2033,30 @@
             },
             "displayName": "AdvisoryTier",
             "rid": "ri.MitateAdvisorySession.advisoryTier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MitateAdvisorySession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.MitateAdvisorySession.completedAt",
             "status": {
               "type": "active"
             },
@@ -1609,48 +2123,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEmergencyFlagged": {
+          "isEmergencyEscalated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEmergencyFlagged",
-            "rid": "ri.MitateAdvisorySession.isEmergencyFlagged",
+            "displayName": "IsEmergencyEscalated",
+            "rid": "ri.MitateAdvisorySession.isEmergencyEscalated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SessionTimestamp",
-            "rid": "ri.MitateAdvisorySession.sessionTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "symptomDurationDays": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "SymptomDurationDays",
-            "rid": "ri.MitateAdvisorySession.symptomDurationDays",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "triageResult": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TriageResult",
-            "rid": "ri.MitateAdvisorySession.triageResult",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MitateAdvisorySession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MitateAdvisorySession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionStatus",
+            "rid": "ri.MitateAdvisorySession.sessionStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.MitateAdvisorySession.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "triageConditionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TriageConditionCode",
+            "rid": "ri.MitateAdvisorySession.triageConditionCode",
             "status": {
               "type": "active"
             },
@@ -1691,7 +2229,7 @@
     "PhaseGateAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1700,10 +2238,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "gatedDisclaimerArtifacts",
+          "apiName": "disclaimerArtifacts",
           "cardinality": "MANY",
-          "displayName": "gatedDisclaimerArtifacts",
-          "linkTypeRid": "ri.PhaseGateAttestation.phase-gate-disclaimer.DisclaimerArtifact",
+          "displayName": "disclaimerArtifacts",
+          "linkTypeRid": "ri.PhaseGateAttestation.phase-gate-attestation-disclaimer.DisclaimerArtifact",
           "objectTypeApiName": "DisclaimerArtifact",
           "status": "ACTIVE"
         }
@@ -1712,7 +2250,7 @@
         "aliases": [],
         "apiName": "PhaseGateAttestation",
         "datasources": [],
-        "description": "A formal attestation required to unlock the R1 deployment phase gate for the mitate PWA.",
+        "description": "Council-level multisig attestation required to unlock a deployment phase gate.",
         "displayName": "Phase Gate Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1734,24 +2272,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdAt": {
+          "attestorLevel": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.PhaseGateAttestation.createdAt",
+            "displayName": "AttestorLevel",
+            "rid": "ri.PhaseGateAttestation.attestorLevel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentAttestationCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CurrentAttestationCount",
-            "rid": "ri.PhaseGateAttestation.currentAttestationCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PhaseGateAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.PhaseGateAttestation.createdAt",
             "status": {
               "type": "active"
             },
@@ -1794,12 +2344,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateKey": {
+          "gateName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateKey",
-            "rid": "ri.PhaseGateAttestation.gateKey",
+            "displayName": "GateName",
+            "rid": "ri.PhaseGateAttestation.gateName",
             "status": {
               "type": "active"
             },
@@ -1818,24 +2368,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSatisfied": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSatisfied",
-            "rid": "ri.PhaseGateAttestation.isSatisfied",
+            "displayName": "IsApproved",
+            "rid": "ri.PhaseGateAttestation.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requiredMultisigCount": {
+          "multisigCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "RequiredMultisigCount",
-            "rid": "ri.PhaseGateAttestation.requiredMultisigCount",
+            "displayName": "MultisigCount",
+            "rid": "ri.PhaseGateAttestation.multisigCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PhaseGateAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PhaseGateAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1876,7 +2450,7 @@
     "PricingTier": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1885,11 +2459,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessions",
-          "cardinality": "ONE",
-          "displayName": "sessions",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MitateAdvisorySession.session-pricing-tier.PricingTier",
+          "apiName": "advisorySessions",
+          "cardinality": "MANY",
+          "displayName": "advisorySessions",
+          "linkTypeRid": "ri.PricingTier.pricing-tier-session.MitateAdvisorySession",
           "objectTypeApiName": "MitateAdvisorySession",
           "status": "ACTIVE"
         }
@@ -1898,7 +2471,7 @@
         "aliases": [],
         "apiName": "PricingTier",
         "datasources": [],
-        "description": "A pricing configuration record for the mitate advisory service tiers.",
+        "description": "Advisory pricing tier definition for the mitate self-care advisory service.",
         "displayName": "Pricing Tier",
         "icon": {
           "color": "#2D72D2",
@@ -1908,6 +2481,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PricingTier.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1992,12 +2577,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "monthlyAmount": {
+          "maxSessionsPerDay": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MaxSessionsPerDay",
+            "rid": "ri.PricingTier.maxSessionsPerDay",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "monthlyPriceYen": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "MonthlyAmount",
-            "rid": "ri.PricingTier.monthlyAmount",
+            "displayName": "MonthlyPriceYen",
+            "rid": "ri.PricingTier.monthlyPriceYen",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PricingTier.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PricingTier.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2046,54 +2667,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mitatePwaSelfCareAdvisoryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "mitatePwaSelfCareAdvisoryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mitate-pwa-self-care-advisory-to-repository-anchor.MitateAdvisorySession",
+          "objectTypeApiName": "MitateAdvisorySession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mitatePwaSelfCareAdvisoryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "mitatePwaSelfCareAdvisoryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mitate-pwa-self-care-advisory-to-canonical-parent.MitateAdvisorySession",
+          "objectTypeApiName": "MitateAdvisorySession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMitatePwa",
-    "description": "Ontology for a religious-corp self-care advisory PWA that triages chronic nasal congestion across five conditions with strict disclaimer, emergency-bypass, and phase-gate governance.",
+    "description": "Governed ontology for the mitate-pwa chronic nasal congestion triage advisory PWA, covering advisory sessions, disclaimer artifacts, emergency bypass rules, pricing tiers, congestion conditions, and p",
     "displayName": "Mitate Self-Care Advisory Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-mitate-pwa-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

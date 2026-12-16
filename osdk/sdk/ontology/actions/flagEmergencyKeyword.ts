@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagEmergencyKeyword {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    advisoryTier: {
-      displayName: 'AdvisoryTier';
+    bypassEnabled: {
+      displayName: 'BypassEnabled';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -41,35 +47,47 @@ export namespace flagEmergencyKeyword {
       nullable: false;
       type: 'string';
     };
+    falseNegativeTestCount: {
+      displayName: 'FalseNegativeTestCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isEmergencyFlagged: {
-      displayName: 'IsEmergencyFlagged';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    sessionTimestamp: {
-      displayName: 'SessionTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    symptomDurationDays: {
-      displayName: 'SymptomDurationDays';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    triageResult: {
-      displayName: 'TriageResult';
+    keywordPattern: {
+      displayName: 'KeywordPattern';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    lastAttestedAt: {
+      displayName: 'LastAttestedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    specialistRequired: {
+      displayName: 'SpecialistRequired';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,12 @@ export namespace flagEmergencyKeyword {
   };
 
   /**
-   * Marks a session as emergency-flagged when emergency keywords are detected, triggering mandatory bypass.
+   * Flag an emergency keyword pattern for immediate bypass activation review.
    */
   export interface Params {
-    readonly advisoryTier?: ActionParam.PrimitiveType<'string'> | null;
+    readonly bypassEnabled: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +119,19 @@ export namespace flagEmergencyKeyword {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly falseNegativeTestCount?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEmergencyFlagged?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly keywordPattern: ActionParam.PrimitiveType<'string'>;
 
-    readonly sessionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly lastAttestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly symptomDurationDays: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly triageResult: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly specialistRequired: ActionParam.PrimitiveType<'boolean'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace flagEmergencyKeyword {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a session as emergency-flagged when emergency keywords are detected, triggering mandatory bypass.
+     * Flag an emergency keyword pattern for immediate bypass activation review.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagEmergencyKeyword.Params,
@@ -132,32 +156,35 @@ export namespace flagEmergencyKeyword {
 }
 
 /**
- * Marks a session as emergency-flagged when emergency keywords are detected, triggering mandatory bypass.
+ * Flag an emergency keyword pattern for immediate bypass activation review.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [advisoryTier]
+ * @param {ActionParam.PrimitiveType<"boolean">} bypassEnabled
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} [falseNegativeTestCount]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEmergencyFlagged]
- * @param {ActionParam.PrimitiveType<"timestamp">} sessionTimestamp
- * @param {ActionParam.PrimitiveType<"integer">} symptomDurationDays
- * @param {ActionParam.PrimitiveType<"string">} triageResult
+ * @param {ActionParam.PrimitiveType<"string">} keywordPattern
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastAttestedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} specialistRequired
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface flagEmergencyKeyword extends ActionDefinition<flagEmergencyKeyword.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagEmergencyKeyword';
-    description: 'Marks a session as emergency-flagged when emergency keywords are detected, triggering mandatory bypass.';
+    description: 'Flag an emergency keyword pattern for immediate bypass activation review.';
     displayName: 'Flag Emergency Keyword';
     modifiedEntities: {
-      MitateAdvisorySession: {
+      EmergencyBypassRule: {
         created: true;
         modified: false;
       };

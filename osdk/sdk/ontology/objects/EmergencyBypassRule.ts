@@ -17,29 +17,39 @@ import type {
 
 export namespace EmergencyBypassRule {
   export type PropertyKeys =
-    | 'bypassAction'
+    | 'bypassEnabled'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'falseNegativeTestCount'
     | 'governanceStatus'
-    | 'isImmutable'
     | 'keywordPattern'
-    | 'specialistAttestationCount'
+    | 'lastAttestedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'specialistRequired'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly conditions: $SingleLinkAccessor<CongestionCondition>;
+    readonly congestionConditions: $SingleLinkAccessor<CongestionCondition>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BypassAction'
+     *   display name: 'BypassEnabled'
      */
-    readonly bypassAction: $PropType['string'] | undefined;
+    readonly bypassEnabled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +77,15 @@ export namespace EmergencyBypassRule {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceStatus'
+     *   display name: 'FalseNegativeTestCount'
      */
-    readonly governanceStatus: $PropType['string'] | undefined;
+    readonly falseNegativeTestCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsImmutable'
+     *   display name: 'GovernanceStatus'
      */
-    readonly isImmutable: $PropType['boolean'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +95,27 @@ export namespace EmergencyBypassRule {
     /**
      *   property status: active
      *
-     *   display name: 'SpecialistAttestationCount'
+     *   display name: 'LastAttestedAt'
      */
-    readonly specialistAttestationCount: $PropType['integer'] | undefined;
+    readonly lastAttestedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpecialistRequired'
+     */
+    readonly specialistRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface EmergencyBypassRule extends $ObjectTypeDefinition {
     strictProps: EmergencyBypassRule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EmergencyBypassRule';
-    description: 'A rule governing emergency keyword detection and mandatory bypass behavior in the advisory flow.';
+    description: 'Rule governing emergency keyword detection and bypass activation for patient safety.';
     displayName: 'Emergency Bypass Rule';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface EmergencyBypassRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      conditions: $ObjectMetadata.Link<CongestionCondition, false>;
+      congestionConditions: $ObjectMetadata.Link<CongestionCondition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +182,15 @@ export interface EmergencyBypassRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BypassAction'
+       *   display name: 'BypassEnabled'
        */
-      bypassAction: $PropertyDef<'string', 'nullable', 'single'>;
+      bypassEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +218,15 @@ export interface EmergencyBypassRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceStatus'
+       *   display name: 'FalseNegativeTestCount'
        */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      falseNegativeTestCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsImmutable'
+       *   display name: 'GovernanceStatus'
        */
-      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +236,27 @@ export interface EmergencyBypassRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SpecialistAttestationCount'
+       *   display name: 'LastAttestedAt'
        */
-      specialistAttestationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastAttestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpecialistRequired'
+       */
+      specialistRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -18,6 +18,7 @@ import type {
 
 export namespace CongestionCondition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'conditionCode'
     | 'conditionLabelJa'
     | 'createdAt'
@@ -25,17 +26,26 @@ export namespace CongestionCondition {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSelfCareEligible'
-    | 'severityRange'
+    | 'isEmergencyFlagged'
+    | 'lastUpdatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'severityLevel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly bypassRules: EmergencyBypassRule.ObjectSet;
-    readonly sessions: $SingleLinkAccessor<MitateAdvisorySession>;
+    readonly advisorySessions: $SingleLinkAccessor<MitateAdvisorySession>;
+    readonly emergencyBypassRules: EmergencyBypassRule.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +91,33 @@ export namespace CongestionCondition {
     /**
      *   property status: active
      *
-     *   display name: 'IsSelfCareEligible'
+     *   display name: 'IsEmergencyFlagged'
      */
-    readonly isSelfCareEligible: $PropType['boolean'] | undefined;
+    readonly isEmergencyFlagged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityRange'
+     *   display name: 'LastUpdatedAt'
      */
-    readonly severityRange: $PropType['string'] | undefined;
+    readonly lastUpdatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityLevel'
+     */
+    readonly severityLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +160,7 @@ export interface CongestionCondition extends $ObjectTypeDefinition {
     strictProps: CongestionCondition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CongestionCondition';
-    description: 'One of the five chronic nasal congestion conditions in the mitate triage taxonomy.';
+    description: 'One of the five chronic nasal congestion triage conditions tracked by the advisory system.';
     displayName: 'Congestion Condition';
     icon: {
       type: 'blueprint';
@@ -141,19 +169,25 @@ export interface CongestionCondition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bypassRules: $ObjectMetadata.Link<EmergencyBypassRule, true>;
-      sessions: $ObjectMetadata.Link<MitateAdvisorySession, false>;
+      advisorySessions: $ObjectMetadata.Link<MitateAdvisorySession, false>;
+      emergencyBypassRules: $ObjectMetadata.Link<EmergencyBypassRule, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +233,33 @@ export interface CongestionCondition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSelfCareEligible'
+       *   display name: 'IsEmergencyFlagged'
        */
-      isSelfCareEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEmergencyFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityRange'
+       *   display name: 'LastUpdatedAt'
        */
-      severityRange: $PropertyDef<'string', 'nullable', 'single'>;
+      lastUpdatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityLevel'
+       */
+      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

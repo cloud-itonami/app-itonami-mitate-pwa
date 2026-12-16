@@ -2,115 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.mitateselfcareadvisory.ontology
+(ontology cloud.itonami.mitatepwaselfcareadvisory.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-mitate-pwa")
-  (:iri-base "https://itonami.cloud/ns/mitate-self-care-advisory#")
+  (:iri-base "https://itonami.cloud/ns/mitate-pwa-self-care-advisory#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :mitate-self-care-advisory/MitateAdvisorySession
+  (class :mitate-pwa-self-care-advisory/MitateAdvisorySession
     (:extends [:kotoba/Resource])
-    (:implements [:mitate-self-care-advisory/DomainGovernedArtifact])
-    (:primary-key :mitate-self-care-advisory/entityId)
-    (:required [:mitate-self-care-advisory/entityId :mitate-self-care-advisory/sessionTimestamp :mitate-self-care-advisory/symptomDurationDays :mitate-self-care-advisory/triageResult :mitate-self-care-advisory/advisoryTier :mitate-self-care-advisory/isEmergencyFlagged])
-    (:invariant "Every advisory session must be bound to exactly one triage result derived from the five-condition taxonomy; no session may bypass triage cla")
-    (:meaning "governance-invariant"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mitate-pwa-self-care-advisory/entityId)
+    (:required [:mitate-pwa-self-care-advisory/entityId :mitate-pwa-self-care-advisory/sessionStatus :mitate-pwa-self-care-advisory/triageConditionCode :mitate-pwa-self-care-advisory/advisoryTier :mitate-pwa-self-care-advisory/startedAt :mitate-pwa-self-care-advisory/completedAt :mitate-pwa-self-care-advisory/isEmergencyEscalated])
+    (:invariant "A session must transition through triage, advisory, and disposition states in order; emergency escalation may shortcut to disposition.")
+    (:meaning "governs the state machine of a patient advisory session from initiation to completion"))
 
-  (class :mitate-self-care-advisory/CongestionCondition
+  (class :mitate-pwa-self-care-advisory/DisclaimerArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:mitate-self-care-advisory/DomainGovernedArtifact])
-    (:primary-key :mitate-self-care-advisory/entityId)
-    (:required [:mitate-self-care-advisory/entityId :mitate-self-care-advisory/conditionCode :mitate-self-care-advisory/conditionLabelJa :mitate-self-care-advisory/severityRange :mitate-self-care-advisory/isSelfCareEligible])
-    (:invariant "Emergency bypass rules marked isImmutable=true must never be modified or deleted; emergency keyword detection is non-negotiable per g5 invar")
-    (:meaning "safety-invariant"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mitate-pwa-self-care-advisory/entityId)
+    (:required [:mitate-pwa-self-care-advisory/entityId :mitate-pwa-self-care-advisory/versionLabel :mitate-pwa-self-care-advisory/isActive :mitate-pwa-self-care-advisory/mdCoSignRequired :mitate-pwa-self-care-advisory/publishedAt :mitate-pwa-self-care-advisory/contentDigest])
+    (:invariant "Only one DisclaimerArtifact version may be active at any time; activation requires mdCoSignRequired satisfaction when true.")
+    (:meaning "ensures disclaimer artifacts are versioned, MD-co-signed, and never serve stale content"))
 
-  (class :mitate-self-care-advisory/PhaseGateAttestation
+  (class :mitate-pwa-self-care-advisory/EmergencyBypassRule
     (:extends [:kotoba/Resource])
-    (:implements [:mitate-self-care-advisory/DomainGovernedArtifact])
-    (:primary-key :mitate-self-care-advisory/entityId)
-    (:required [:mitate-self-care-advisory/entityId :mitate-self-care-advisory/gateKey :mitate-self-care-advisory/attestedAt :mitate-self-care-advisory/requiredMultisigCount :mitate-self-care-advisory/currentAttestationCount :mitate-self-care-advisory/isSatisfied])
-    (:invariant "No advisory session may proceed to triage output without a linked DisclaimerArtifact where isActive=true and mdCoSignCount >= 1.")
-    (:meaning "compliance-invariant"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mitate-pwa-self-care-advisory/entityId)
+    (:required [:mitate-pwa-self-care-advisory/entityId :mitate-pwa-self-care-advisory/keywordPattern :mitate-pwa-self-care-advisory/bypassEnabled :mitate-pwa-self-care-advisory/specialistRequired :mitate-pwa-self-care-advisory/lastAttestedAt :mitate-pwa-self-care-advisory/falseNegativeTestCount])
+    (:invariant "bypassEnabled must remain true unless a PhaseGateAttestation with specialistRequired=true has been recorded and approved.")
+    (:meaning "guarantees emergency keyword detection cannot be disabled without specialist attestation"))
 
-  (class :mitate-self-care-advisory/DisclaimerArtifact
+  (class :mitate-pwa-self-care-advisory/PricingTier
     (:extends [:kotoba/Resource])
-    (:implements [:mitate-self-care-advisory/DomainGovernedArtifact])
-    (:primary-key :mitate-self-care-advisory/entityId)
-    (:required [:mitate-self-care-advisory/entityId :mitate-self-care-advisory/artifactType :mitate-self-care-advisory/contentHash :mitate-self-care-advisory/mdCoSignCount :mitate-self-care-advisory/lastModifiedAt :mitate-self-care-advisory/isActive])
-    (:invariant "The mitate PWA runtime must return 503 until all PhaseGateAttestation records with isSatisfied=true exist for every required gateKey in the")
-    (:meaning "deployment-invariant"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mitate-pwa-self-care-advisory/entityId)
+    (:required [:mitate-pwa-self-care-advisory/entityId :mitate-pwa-self-care-advisory/tierName :mitate-pwa-self-care-advisory/monthlyPriceYen :mitate-pwa-self-care-advisory/isFreeTier :mitate-pwa-self-care-advisory/maxSessionsPerDay :mitate-pwa-self-care-advisory/effectiveFrom])
+    (:invariant "A phase gate is considered unlocked only when attestorLevel >= 6 and multisigCount >= 3 approved attestations exist.")
+    (:meaning "enforces Council-level multisig quorum for deployment gate unlocks"))
 
-  (class :mitate-self-care-advisory/EmergencyBypassRule
+  (class :mitate-pwa-self-care-advisory/CongestionCondition
     (:extends [:kotoba/Resource])
-    (:implements [:mitate-self-care-advisory/DomainGovernedArtifact])
-    (:primary-key :mitate-self-care-advisory/entityId)
-    (:required [:mitate-self-care-advisory/entityId :mitate-self-care-advisory/keywordPattern :mitate-self-care-advisory/bypassAction :mitate-self-care-advisory/isImmutable :mitate-self-care-advisory/specialistAttestationCount])
-    (:invariant "No advisory session flow may contain engagement-optimizing mechanics; the advisory tier is informational only with no gamification or retent")
-    (:meaning "ethical-invariant"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mitate-pwa-self-care-advisory/entityId)
+    (:required [:mitate-pwa-self-care-advisory/entityId :mitate-pwa-self-care-advisory/conditionCode :mitate-pwa-self-care-advisory/conditionLabelJa :mitate-pwa-self-care-advisory/severityLevel :mitate-pwa-self-care-advisory/isEmergencyFlagged :mitate-pwa-self-care-advisory/lastUpdatedAt])
+    (:invariant "Exactly five CongestionCondition records with distinct conditionCodes must exist; severityLevel is bounded to [1,5].")
+    (:meaning "maintains the canonical registry of five chronic nasal congestion triage conditions"))
 
-  (class :mitate-self-care-advisory/PricingTier
+  (class :mitate-pwa-self-care-advisory/PhaseGateAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:mitate-self-care-advisory/DomainGovernedArtifact])
-    (:primary-key :mitate-self-care-advisory/entityId)
-    (:required [:mitate-self-care-advisory/entityId :mitate-self-care-advisory/tierName :mitate-self-care-advisory/monthlyAmount :mitate-self-care-advisory/isFreeTier :mitate-self-care-advisory/effectiveFrom])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A pricing configuration record for the mitate advisory service tiers."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mitate-pwa-self-care-advisory/entityId)
+    (:required [:mitate-pwa-self-care-advisory/entityId :mitate-pwa-self-care-advisory/gateName :mitate-pwa-self-care-advisory/attestorLevel :mitate-pwa-self-care-advisory/multisigCount :mitate-pwa-self-care-advisory/isApproved :mitate-pwa-self-care-advisory/attestedAt])
+    (:invariant "isFreeTier=true implies monthlyPriceYen=0.0; maxSessionsPerDay must be a positive integer for non-free tiers.")
+    (:meaning "enforces pricing tier integrity and prevents revenue leakage"))
 
-  (relation :mitate-self-care-advisory/sessionTriageCondition
-    (:from :mitate-self-care-advisory/MitateAdvisorySession)
-    (:to :mitate-self-care-advisory/CongestionCondition)
-    (:foreign-key :mitate-self-care-advisory/entityId))
+  (relation :mitate-pwa-self-care-advisory/sessionDisclaimer
+    (:from :mitate-pwa-self-care-advisory/MitateAdvisorySession)
+    (:to :mitate-pwa-self-care-advisory/DisclaimerArtifact)
+    (:foreign-key :mitate-pwa-self-care-advisory/entityId))
 
-  (relation :mitate-self-care-advisory/sessionDisclaimerShown
-    (:from :mitate-self-care-advisory/MitateAdvisorySession)
-    (:to :mitate-self-care-advisory/DisclaimerArtifact)
-    (:foreign-key :mitate-self-care-advisory/entityId))
+  (relation :mitate-pwa-self-care-advisory/sessionCongestionCondition
+    (:from :mitate-pwa-self-care-advisory/MitateAdvisorySession)
+    (:to :mitate-pwa-self-care-advisory/CongestionCondition)
+    (:foreign-key :mitate-pwa-self-care-advisory/entityId))
 
-  (relation :mitate-self-care-advisory/conditionEmergencyRule
-    (:from :mitate-self-care-advisory/CongestionCondition)
-    (:to :mitate-self-care-advisory/EmergencyBypassRule)
-    (:foreign-key :mitate-self-care-advisory/entityId))
+  (relation :mitate-pwa-self-care-advisory/congestionConditionEmergencyRule
+    (:from :mitate-pwa-self-care-advisory/CongestionCondition)
+    (:to :mitate-pwa-self-care-advisory/EmergencyBypassRule)
+    (:foreign-key :mitate-pwa-self-care-advisory/entityId))
 
-  (relation :mitate-self-care-advisory/phaseGateDisclaimer
-    (:from :mitate-self-care-advisory/PhaseGateAttestation)
-    (:to :mitate-self-care-advisory/DisclaimerArtifact)
-    (:foreign-key :mitate-self-care-advisory/entityId))
+  (relation :mitate-pwa-self-care-advisory/phaseGateAttestationDisclaimer
+    (:from :mitate-pwa-self-care-advisory/PhaseGateAttestation)
+    (:to :mitate-pwa-self-care-advisory/DisclaimerArtifact)
+    (:foreign-key :mitate-pwa-self-care-advisory/entityId))
 
-  (relation :mitate-self-care-advisory/sessionPricingTier
-    (:from :mitate-self-care-advisory/MitateAdvisorySession)
-    (:to :mitate-self-care-advisory/PricingTier)
-    (:foreign-key :mitate-self-care-advisory/entityId))
+  (relation :mitate-pwa-self-care-advisory/pricingTierSession
+    (:from :mitate-pwa-self-care-advisory/PricingTier)
+    (:to :mitate-pwa-self-care-advisory/MitateAdvisorySession)
+    (:foreign-key :mitate-pwa-self-care-advisory/entityId))
 
-  (action :mitate-self-care-advisory/initiate-advisory-session
-    (:target :mitate-self-care-advisory/MitateAdvisorySession)
+  (cross-relation :mitate-pwa-self-care-advisory/mitatePwaSelfCareAdvisoryToRepositoryAnchor
+    (:from :mitate-pwa-self-care-advisory/MitateAdvisorySession)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :mitate-pwa-self-care-advisory/repositoryAnchorId))
+
+  (cross-relation :mitate-pwa-self-care-advisory/mitatePwaSelfCareAdvisoryToCanonicalParent
+    (:from :mitate-pwa-self-care-advisory/MitateAdvisorySession)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :mitate-pwa-self-care-advisory/canonicalTargetId))
+
+  (action :mitate-pwa-self-care-advisory/activate-disclaimer-version
+    (:target :mitate-pwa-self-care-advisory/DisclaimerArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new advisory session record when a patient begins the nasal congestion triage flow."))
+    (:meaning "Activate a specific disclaimer artifact version, requiring MD co-sign if mandated."))
 
-  (action :mitate-self-care-advisory/flag-emergency-keyword
-    (:target :mitate-self-care-advisory/MitateAdvisorySession)
+  (action :mitate-pwa-self-care-advisory/flag-emergency-keyword
+    (:target :mitate-pwa-self-care-advisory/EmergencyBypassRule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a session as emergency-flagged when emergency keywords are detected, triggering mandatory bypass."))
+    (:meaning "Flag an emergency keyword pattern for immediate bypass activation review."))
 
-  (action :mitate-self-care-advisory/record-phase-gate-attestation
-    (:target :mitate-self-care-advisory/PhaseGateAttestation)
+  (action :mitate-pwa-self-care-advisory/initiate-advisory-session
+    (:target :mitate-pwa-self-care-advisory/MitateAdvisorySession)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Logs a multisig attestation against a specific R1 phase gate requirement."))
+    (:meaning "Create and start a new patient-facing triage advisory session."))
 
-  (action :mitate-self-care-advisory/activate-disclaimer-version
-    (:target :mitate-self-care-advisory/DisclaimerArtifact)
+  (action :mitate-pwa-self-care-advisory/record-phase-gate-attestation
+    (:target :mitate-pwa-self-care-advisory/PhaseGateAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a disclaimer artifact as the currently active version for advisory display."))
+    (:meaning "Record a Council-level multisig attestation for a deployment phase gate."))
 
-  (action :mitate-self-care-advisory/update-congestion-condition-severity
-    (:target :mitate-self-care-advisory/CongestionCondition)
+  (action :mitate-pwa-self-care-advisory/update-congestion-condition-severity
+    (:target :mitate-pwa-self-care-advisory/CongestionCondition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the severity band classification for a nasal congestion condition entry."))
+    (:meaning "Update the severity level of a chronic nasal congestion triage condition."))
+
+  (action :mitate-pwa-self-care-advisory/deactivate-pricing-tier
+    (:target :mitate-pwa-self-care-advisory/PricingTier)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deactivate a pricing tier to prevent new advisory sessions from being created under it."))
 
 )
